@@ -1,0 +1,16 @@
+name: UI preview bug
+description: Report a problem reproducible in the public preview
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction
+      description: Include the commit, browser and selected example. Use synthetic data. Report security issues privately as described in SECURITY.md.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
