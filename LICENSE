@@ -1,7 +1,12 @@
-Copyright (c) 2026 GoBirdie. All rights reserved.
+Copyright (c) 2026 GoBirdie.
 
-The source is provided for inspection. Permission for modification,
-redistribution, or use beyond inspection requires written authorization
-from the rights holder.
+Permission is granted to copy and adapt the React Native UI source in
+gobirdie/ for use in your own UI projects, and to distribute that code as
+part of those projects, provided this copyright and permission notice is
+retained in the source.
 
-Third-party dependencies are distributed under their respective licenses.
+GoBirdie names, logos and other trademarks are reserved. Third-party
+dependencies remain subject to their own licenses. All other rights
+are reserved.
+
+THE SOURCE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

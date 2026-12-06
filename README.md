@@ -1,36 +1,39 @@
 # GoBirdie UI Surface
 
-This repository is a small Expo and React Native preview of GoBirdie’s playing conditions UI. It demonstrates the component and styling layer with two synthetic weather scenarios. Contributors can run it locally and inspect how a selected scenario flows into the UI through props.
+GoBirdie’s actual React Native UI source, organized as a reference and copy-in template for Expo projects. Start with a component, keep the styles and interactions you want, then wire it into your own app.
 
-The production application provides the live conditions and uses them in the caddie experience. This preview uses in-memory fixtures. Production calculations, accounts, service integrations, course datasets, deployment configuration and media are outside this repository’s public scope.
+## Quick start
 
-## Start locally
+1. Open a component below and copy it and its local imports into your Expo project.
+2. Copy the shared tokens from [theme.ts](gobirdie/app/constants/theme.ts). Keep the original paths to use `@/*`, or update the imports to match your layout. For the original Sora typography, install `expo-font` and `@expo-google-fonts/sora` and use the [font provider](gobirdie/components/ui/Font.tsx).
+3. Install the Expo or React Native dependencies imported by your selection. For example, [ChoiceCard](gobirdie/app/components/onboarding/ChoiceCard.tsx) uses the [haptic pressable](gobirdie/components/haptic-tab.tsx) and [press animation](gobirdie/components/water-press.ts), with `npx expo install expo-haptics`. Render the component in your app and pass your own values and callbacks.
 
-Use Node.js 24 and npm. The initial install uses the public npm registry. The preview requires zero credentials, environment variables or backend setup.
-
-```sh
-cd surface
-npm ci --ignore-scripts --registry=https://registry.npmjs.org
-EXPO_NO_TELEMETRY=1 npm start
-```
-
-Open the localhost URL printed by Expo and switch between the two scenarios to see the conditions card update. In PowerShell, set `$env:EXPO_NO_TELEMETRY = '1'` before running `npm start`.
-
-## Code map
-
-| Path | Purpose |
+| Start here | Source |
 | --- | --- |
-| `surface/index.ts` | Registers the public Expo entry point |
-| `surface/src/App.tsx` | Composes the preview and owns the selected scenario |
-| `surface/src/components/` | Choice card, weather labels and conditions summary |
-| `surface/src/theme.ts` | Shared colors, spacing and corner radii |
-| `surface/src/fixtures/conditions.ts` | Synthetic display values passed into the components |
-| `surface/.env.example` | Documents the zero-configuration setup |
+| An interactive preference tile | [ChoiceCard](gobirdie/app/components/onboarding/ChoiceCard.tsx) |
+| A numeric field with a unit label | [ConditionInput](gobirdie/app/components/manualCaddie/ConditionInput.tsx) |
+| A weather value and caption | [WeatherDatum](gobirdie/app/components/dashboard/WeatherDatum.tsx) |
+| Blur and translucent UI | [SafeBlur](gobirdie/components/SafeBlur.tsx), using `expo-blur` |
+| A sign-in form layout | [AuthForm](gobirdie/app/components/auth/AuthForm.tsx) |
 
-Start with `App.tsx` to see component composition. To exercise another state, add a synthetic scenario with the same display fields. Components are exposed as source for inspection in this repository. Any reuse is subject to the [license terms](LICENSE).
+## Layout
 
-## Checks
+| Path | What you’ll find |
+| --- | --- |
+| [gobirdie/components/](gobirdie/components/) | Shared inputs, buttons, haptics, effects, backgrounds and fonts |
+| [gobirdie/app/components/](gobirdie/app/components/) | Components for onboarding, auth, dashboard, caddie, club profiles and menus |
+| [gobirdie/app/screens/](gobirdie/app/screens/) | How the production UI composes those components into screens |
+| [gobirdie/app/constants/](gobirdie/app/constants/) | Shared design tokens and presentation options |
+| [gobirdie/app/hooks/](gobirdie/app/hooks/) and [gobirdie/app/lib/](gobirdie/app/lib/) | Selected helpers for transitions, visibility and heading labels |
 
-From `surface/`, run `npm run lint`, `npm run typecheck` and `EXPO_NO_TELEMETRY=1 npm run build`. The web export is written to `surface/dist/`.
+## Integrate a screen
 
-See [Contributing](CONTRIBUTING.md), the [security reporting policy](SECURITY.md) and the [pre-publish checklist](PRE-PUBLISH.md).
+The screen files are layout references. Bring your own Expo entry point, routes, authentication, data providers and production logic. When a screen imports a GoBirdie context, feature hook, internal package or dev-only component, supply your own implementation or remove that part of the screen. Replace references to `app/ui_assets/` and the bundled WebView effect with your own assets or background. The hosted backend, caddie engine, course data, deployment files and original media are outside the release scope.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for source checks, [SECURITY.md](SECURITY.md) for private reporting and [PRE-PUBLISH.md](PRE-PUBLISH.md) for release review.
+
+## License
+
+See [LICENSE](LICENSE) for permission to copy and adapt the UI components.

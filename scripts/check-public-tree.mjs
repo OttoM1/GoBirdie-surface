@@ -4,10 +4,9 @@ function git(...args) {
   return execFileSync('git', args, { encoding: 'utf8' });
 }
 
-const root = git('rev-parse', '--show-toplevel').trim();
-process.chdir(root);
+process.chdir(git('rev-parse', '--show-toplevel').trim());
 
-const approvedFiles = new Set([
+const repositoryFiles = new Set([
   '.gitignore',
   '.github/ISSUE_TEMPLATE/bug_report.yml',
   '.github/ISSUE_TEMPLATE/config.yml',
@@ -19,48 +18,41 @@ const approvedFiles = new Set([
   'README.md',
   'SECURITY.md',
   'scripts/check-public-tree.mjs',
-  'surface/.env.example',
-  'surface/app.json',
-  'surface/eslint.config.js',
-  'surface/index.ts',
-  'surface/package-lock.json',
-  'surface/package.json',
-  'surface/tsconfig.json',
+  'gobirdie/app/AuthScreen.tsx',
+  'gobirdie/app/OnboardingScreen.tsx',
+  'gobirdie/app/VerifyEmailScreen.tsx',
+  'gobirdie/app/hooks/useActiveScreenEffect.ts',
+  'gobirdie/app/hooks/useScreenExitTransition.ts',
+  'gobirdie/app/lib/compassHeading.ts',
+  'gobirdie/app/lib/screenTransitions.ts',
 ]);
 
-const approvedSource = /^surface\/src\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.tsx?$/;
+const uiSource = /^gobirdie\/(?:components|app\/(?:components|constants|screens))\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.tsx?$/;
 const errors = [];
 
 for (const path of git('ls-files', '-ci', '--exclude-per-directory=.gitignore', '-z').split('\0').filter(Boolean)) {
   errors.push(`Tracked file matches a repository ignore rule: ${JSON.stringify(path)}`);
 }
 
+let sourceCount = 0;
 for (const entry of git('ls-files', '--stage', '-z').split('\0').filter(Boolean)) {
   const tab = entry.indexOf('\t');
   const [mode, , stage] = entry.slice(0, tab).split(' ');
   const path = entry.slice(tab + 1);
-  if (!approvedFiles.has(path) && !approvedSource.test(path)) {
-    errors.push(`File outside the public surface: ${JSON.stringify(path)}`);
+  if (!repositoryFiles.has(path) && !uiSource.test(path)) {
+    errors.push(`File outside the public UI source: ${JSON.stringify(path)}`);
   }
-  if (!['100644', '100755'].includes(mode) || stage !== '0') {
+  if (mode !== '100644' || stage !== '0') {
     errors.push(`Expected a regular, resolved file: ${JSON.stringify(path)}`);
   }
+  if (path.startsWith('gobirdie/')) sourceCount += 1;
 }
 
-const lock = JSON.parse(git('show', ':surface/package-lock.json'));
-for (const [path, dependency] of Object.entries(lock.packages)) {
-  if (path === '') continue;
-  const url = dependency.resolved && URL.parse(dependency.resolved);
-  if (dependency.link || !url || url.origin !== 'https://registry.npmjs.org' ||
-      url.username || url.password || url.search || url.hash ||
-      !dependency.integrity?.startsWith('sha512-')) {
-    errors.push(`Expected a public npm tarball with SHA-512 integrity: ${JSON.stringify(path)}`);
-  }
-}
+if (sourceCount === 0) errors.push('Expected tracked GoBirdie native UI source.');
 
 if (errors.length > 0) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('Public paths, file types and npm lockfile passed.');
+  console.log(`Public tree passed with ${sourceCount} native UI source files.`);
 }
