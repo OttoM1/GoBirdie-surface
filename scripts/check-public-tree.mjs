@@ -14,7 +14,6 @@ const repositoryFiles = new Set([
   '.github/workflows/release-checks.yml',
   'CONTRIBUTING.md',
   'LICENSE',
-  'PRE-PUBLISH.md',
   'README.md',
   'SECURITY.md',
   'scripts/check-public-tree.mjs',

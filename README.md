@@ -7,12 +7,6 @@
 The on-course caddie interface. A dark, phone-native surface that takes the bag you actually hit, the air you are standing in, and the number to the pin, then shows the club the situation wants.
 
 <p align="center">
-  <a href="readme/intro.mp4">
-    <img src="readme/home.png" alt="GoBirdie home on the simulator" width="280" />
-  </a>
-</p>
-
-<p align="center">
   <a href="readme/intro.mp4">Play the intro</a>
 </p>
 
@@ -64,10 +58,6 @@ The shot, entered by hand. Distance to the pin, then lie, elevation, and preferr
 
 Three tabs sit on every main screen. **Home** and **Menu** use a mint accent. **Play Golf** is the raised center control. Open Club Data and the same bar shifts to Trackman orange, including the inset glow on the center button.
 
-<!-- MEDIA:tabs — still of the tab bar on Home, then the same bar on Club Data so the mint-to-orange shift is obvious -->
-
-[![Tab bar, mint on Home and orange on Club Data](MEDIA_TABS_POSTER)](MEDIA_TABS_VIDEO)
-
 ### Sign in
 
 Sign-in is an email and a magic link. The form arrives as a staircase: title, inputs, continue, divider, social row, mode switch, and the developer entry, each 260 ms after the one above it. Each block fades for four seconds. The scale settles in the first 12% of that fade, so the block is already at full size while it is still faint. Leaving for Home is a slower fade, about half a second.
@@ -75,10 +65,6 @@ Sign-in is an email and a magic link. The form arrives as a staircase: title, in
 Google, Apple, and Facebook are drawn and disabled. They are reserved for social sign-in. A developer control on the same screen can open the interface without a session.
 
 After the link is requested, Verify Email waits with a 60-second resend cooldown and a control to open the mail app.
-
-<p align="center">
-  <img src="readme/auth.png" alt="Sign in" width="280" />
-</p>
 
 ### First open
 
@@ -96,10 +82,6 @@ Onboarding is three beats on a shader background.
 The last step confirms the profile and points at the bag: full launch-monitor numbers, or carry distances. Both can be changed later in Settings.
 
 The background is Wayglim, a WebGL2 shader inside a WebView. Touches pass through it. It reveals over 1.5 seconds, holds a studio aspect when asked, and pauses when the screen loses focus or the app is backgrounded.
-
-<p align="center">
-  <img src="readme/onboarding.png" alt="Onboarding" width="280" />
-</p>
 
 ### Home
 
@@ -129,19 +111,11 @@ Those condition notes are a glance, separate from the per-shot model:
 
 Home enters with a 700 ms fade and a spring from 24 px down. The lower cards follow, 120 ms apart. A fog layer sits in the background. Profile data is held behind a load boundary, so the cards paint only after the bag has loaded.
 
-<p align="center">
-  <img src="readme/home.png" alt="Home" width="280" />
-</p>
-
 ### Play
 
 Play opens on a video plate. Content stays hidden until that plate has loaded, then reveals in the same staircase: wordmark, the manual-caddie note, then the direction module.
 
 The direction module is a live compass. It shows degrees, a cardinal, and a pill that reads **LIVE** or **IDLE**. **Start Round** begins the manual round. The pill above it opens a short sheet on what the manual caddie is doing: your bag, wind and lie per club, and a ball-flight adjustment for that shot.
-
-<!-- MEDIA:play — video plate, compass going live, Start Round -->
-
-[![Play](MEDIA_PLAY_POSTER)](MEDIA_PLAY_VIDEO)
 
 ### The manual round
 
@@ -160,10 +134,6 @@ Four phases. Back steps within the round. Exit asks before it throws the shot aw
 **Aim.** The compass again, with a quality reading and a true-north flag. Release the heading to re-aim. If you type a bearing instead, the compass step becomes a 0–360° field and stays editable until you confirm it.
 
 **Result.** The headline is “Let it rip!” Three rows: **Plays like**, the club, and the raw distance. Plays-like is the number after lie, elevation, and air. Raw is the distance you entered.
-
-<!-- MEDIA:round — one shot from distance through the result, including the wind-direction field appearing -->
-
-[![Manual round](MEDIA_ROUND_POSTER)](MEDIA_ROUND_VIDEO)
 
 ### Club data
 
@@ -190,19 +160,11 @@ An overview carousel sits above the cards: driver metrics, then carry charts for
 
 A club with an override is marked. Field-level issues show on the open card. The keyboard stays available while you scroll, and on iOS it dismisses interactively.
 
-<p align="center">
-  <img src="readme/bag.png" alt="Club profile" width="280" />
-</p>
-
 ### Settings
 
 Settings is a draft. Nothing is written until **Save changes**. **Back** drops the draft, even if you edited every row. If the saved profile changes underneath you, from a remote load, the draft re-seeds and the in-progress edits are replaced.
 
 Rows: name, email, handicap, yards or meters, ball, handedness, preferred miss, and which bag is active. Handicap uses the same rule as onboarding: digits, a single decimal, 0 through 54.
-
-<!-- MEDIA:settings — edit a row, leave without saving, come back and show the old value, then save -->
-
-[![Settings](MEDIA_SETTINGS_POSTER)](MEDIA_SETTINGS_VIDEO)
 
 ### Menu, guide, and legal
 
@@ -220,10 +182,6 @@ Guide cards use the same stagger as the menu.
 
 Privacy & Legal covers five points: who operates the app and what is stored (account and profile in Supabase, a device cache for offline edits), that a recommendation is an estimate and the swing is yours, location and weather, your data, and on-course safety. **Export my profile** opens the system share sheet with the synced account and profile as JSON. Pending edits are included after a sync. **Delete account** is permanent and lives on the same screen.
 
-<!-- MEDIA:menu — drawer stagger, one guide card, the legal screen down to export and delete -->
-
-[![Menu](MEDIA_MENU_POSTER)](MEDIA_MENU_VIDEO)
-
 ### About sheets
 
 Four short sheets, each a blur over the screen, dismissed by tapping the dimmed field or stepping back. If there is nothing to step back to, they return Home.
@@ -235,17 +193,9 @@ Four short sheets, each a blur over the screen, dismissed by tapping the dimmed 
 | Carry only | Distance in, launch numbers out |
 | Trackman range | The numbers you measured, with the rest of the launch card filled around them |
 
-<!-- MEDIA:about — the GoBirdie sheet and one input-mode sheet -->
-
-[![About](MEDIA_ABOUT_POSTER)](MEDIA_ABOUT_VIDEO)
-
 ### Sim Lab
 
 Sim Lab is the bench behind the recommendation. It is in this source as a screen: a club preset, launch inputs, environment, lie, advanced tuning, a flight chart, the last shot, a parameter sweep, and the caddie recommendation for that shot. Running it needs the flight package, which ships outside this release. Treat the screen as the layout of that bench.
-
-<!-- MEDIA:simlab — the flight chart and the recommendation card, with sample numbers -->
-
-[![Sim Lab](MEDIA_SIMLAB_POSTER)](MEDIA_SIMLAB_VIDEO)
 
 ## Details worth keeping
 
@@ -334,33 +284,6 @@ Stack, as this package is pinned: Expo 58, React Native 0.88, React 19, TypeScri
 In the tree: the native interface above, its tokens, its motion, and the repository docs.
 
 Outside the tree: the hosted backend, the flight engine, course data, deployment, private packages, and the original media. Sim Lab and any screen that recommends a club assume those pieces exist in the app you wire them into. A copied card still needs your own model and data behind it.
-
-Before you publish a fork, run through [PRE-PUBLISH.md](PRE-PUBLISH.md).
-
-## Media
-
-Already in [`readme/`](readme/):
-
-| File | Where it appears |
-| --- | --- |
-| `readme/gb-logo.png` | Title |
-| `readme/intro.mp4` | Intro, linked from the home still |
-| `readme/auth.png` | Login |
-| `readme/onboarding.png` | Onboarding |
-| `readme/home.png` | Dashboard |
-| `readme/bag.png` | Club profile |
-
-Still open. Drop a still or a loop in `readme/` and replace the `MEDIA_` token.
-
-| Token pair | Shoot this |
-| --- | --- |
-| `MEDIA_TABS_POSTER` / `MEDIA_TABS_VIDEO` | Tab bar on Home, then the same bar on Club Data, so mint becomes orange |
-| `MEDIA_PLAY_POSTER` / `MEDIA_PLAY_VIDEO` | Play, compass flipping from idle to live |
-| `MEDIA_ROUND_POSTER` / `MEDIA_ROUND_VIDEO` | Manual caddie, from distance through “Let it rip!” |
-| `MEDIA_SETTINGS_POSTER` / `MEDIA_SETTINGS_VIDEO` | Settings draft, then a save |
-| `MEDIA_MENU_POSTER` / `MEDIA_MENU_VIDEO` | Menu stagger, guide, and legal |
-| `MEDIA_ABOUT_POSTER` / `MEDIA_ABOUT_VIDEO` | About GoBirdie sheet |
-| `MEDIA_SIMLAB_POSTER` / `MEDIA_SIMLAB_VIDEO` | Sim Lab flight chart |
 
 ## Contributing
 
