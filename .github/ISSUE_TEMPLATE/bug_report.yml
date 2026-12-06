@@ -1,11 +1,11 @@
-name: UI preview bug
-description: Report a problem reproducible in the public preview
+name: React Native UI bug
+description: Report a problem in one of the source components
 body:
   - type: textarea
     id: steps
     attributes:
       label: Reproduction
-      description: Include the commit, browser and selected example. Use synthetic data. Report security issues privately as described in SECURITY.md.
+      description: Include the component, commit, Expo or React Native version, and platform. Use sample data and report security issues privately as described in SECURITY.md.
     validations:
       required: true
   - type: textarea

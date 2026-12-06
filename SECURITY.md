@@ -1,7 +1,5 @@
 # Security
 
-Report vulnerabilities in this public surface via the repository’s **Security** tab under **Report a vulnerability**. Include the affected commit, the impact and enough detail to reproduce the issue with synthetic inputs. Redact credentials and personal information before sending the report.
+Report vulnerabilities in this UI source through the repository’s **Security** tab under **Report a vulnerability**. Include the affected commit, the component and the impact. Use synthetic inputs and redact credentials and personal information from the report.
 
-If the private form is unavailable, contact a repository maintainer privately using the contact details on their GitHub profile. Use public issues for ordinary product and UI bugs.
-
-The preview runs locally from synthetic data. Report production incidents through your established private GoBirdie support or security channel.
+If the private form is unavailable, contact a maintainer privately through their GitHub profile. Use public issues for ordinary UI problems. Report production incidents through your established private GoBirdie support or security channel.

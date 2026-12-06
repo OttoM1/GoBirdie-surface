@@ -1,9 +1,9 @@
 ## Change
 
-Describe the UI behavior and affected components.
+Describe the UI behavior or source that changed and the affected components.
 
 ## Verification
 
-Record lint, typecheck, web export and any browser checks performed. Include a preview screenshot with synthetic data for visual changes.
+Record the native platform and how the components were checked. Include a screenshot using sample data for visual changes.
 
-- [ ] New files and fixtures are intended for public release.
+- [ ] New files are intended for public release.

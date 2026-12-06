@@ -1,9 +1,7 @@
 # Contributing
 
-Start with the setup in the [README](README.md). Open a pull request with the UI behavior you changed, the fixture state that demonstrates it and the checks you ran. For a visual change, include a screenshot of the public preview with synthetic data.
+Keep components in their native source paths under `gobirdie/`. Reuse the shared design tokens and pass project-specific state through props where practical. Describe which component changed, the dependencies needed to copy it, and how you checked it in React Native. Include screenshots for visual changes using sample data you can share.
 
-Keep scenario selection in `surface/src/App.tsx`, reusable presentation in `surface/src/components/` and sample display values in `surface/src/fixtures/`. Use the shared tokens in `surface/src/theme.ts` for colors, spacing and radii. Exercise keyboard navigation and a narrow viewport when changing interactive components.
-
-From `surface/`, run `npm run lint`, `npm run typecheck` and `EXPO_NO_TELEMETRY=1 npm run build`. Include the updated lockfile when adding a dependency. Release paths and registry changes receive maintainer review. If you add a new documentation or configuration file, update the approved paths in `scripts/check-public-tree.mjs`.
+From the repository root, run `node scripts/check-public-tree.mjs` after staging your changes. The Release checks workflow also checks the TypeScript and TSX source syntax and scans the release tree and Git history for secrets.
 
 Submit work you have permission to share. See the [security policy](SECURITY.md) for private vulnerability reporting.

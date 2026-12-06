@@ -9,7 +9,6 @@ permissions:
 
 env:
   CI: 'true'
-  EXPO_NO_TELEMETRY: '1'
 
 jobs:
   public-surface:
@@ -40,12 +39,10 @@ jobs:
           git archive HEAD | tar -xf - -C "$snapshot"
           "$scanner/gitleaks" dir --redact=100 "$snapshot"
           "$scanner/gitleaks" git --redact=100 --log-opts='--all --full-history' .
-      - name: Install public dependencies
-        working-directory: surface
-        run: npm ci --ignore-scripts --registry=https://registry.npmjs.org --no-fund --no-audit
-      - run: npm run lint
-        working-directory: surface
-      - run: npm run typecheck
-        working-directory: surface
-      - run: npm run build
-        working-directory: surface
+      - name: Check native UI source syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files -z -- 'gobirdie/*.ts' 'gobirdie/*.tsx' |
+            xargs -0 npm exec --yes --ignore-scripts --registry=https://registry.npmjs.org \
+              --package=typescript@6.0.3 -- tsc --ignoreConfig --noCheck --noEmit --jsx react-jsx

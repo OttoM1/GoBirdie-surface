@@ -1,5 +1,34 @@
-# The production checkout and release review stay local.
-/gobirdie/
+# The app tree defaults to local. Expose only reusable native UI source.
+/gobirdie/*
+!/gobirdie/app/
+!/gobirdie/components/
+/gobirdie/app/*
+!/gobirdie/app/components/
+!/gobirdie/app/constants/
+!/gobirdie/app/screens/
+!/gobirdie/app/lib/
+!/gobirdie/app/hooks/
+!/gobirdie/app/AuthScreen.tsx
+!/gobirdie/app/OnboardingScreen.tsx
+!/gobirdie/app/VerifyEmailScreen.tsx
+/gobirdie/app/lib/*
+!/gobirdie/app/lib/compassHeading.ts
+!/gobirdie/app/lib/screenTransitions.ts
+/gobirdie/app/hooks/*
+!/gobirdie/app/hooks/useActiveScreenEffect.ts
+!/gobirdie/app/hooks/useScreenExitTransition.ts
+
+# Private app wiring, development tools and unreviewed content.
+/gobirdie/app/components/RootNavigationGuard.tsx
+/gobirdie/app/components/auth/DevDashboardButton.tsx
+/gobirdie/app/components/legal/legalContent.ts
+/gobirdie/app/components/simLab/
+/gobirdie/app/screens/Legal.tsx
+/gobirdie/app/screens/SimLabScreen.tsx
+/gobirdie/app/screens/auth_gates/
+/gobirdie/app/screens/tools/
+/gobirdie/app/screens/Caddie/manual_caddie/useManualCaddie.ts
+/gobirdie/components/backgrounds/wayglimHtml.ts
 /.release-audit/
 
 # Local tools and editors
@@ -19,7 +48,6 @@ Desktop.ini
 .env
 .env.*
 *.env
-!/surface/.env.example
 .npmrc
 .netrc
 *.pem
@@ -68,5 +96,3 @@ expo-env.d.ts
 *.ipa
 *.apk
 *.aab
-/surface/ios/
-/surface/android/
