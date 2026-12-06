@@ -28,6 +28,7 @@ const repositoryFiles = new Set([
 ]);
 
 const uiSource = /^gobirdie\/(?:components|app\/(?:components|constants|screens))\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.tsx?$/;
+const readmeMedia = /^readme\/[A-Za-z0-9._-]+\.(?:png|jpe?g|webp|gif|mp4)$/;
 const errors = [];
 
 for (const path of git('ls-files', '-ci', '--exclude-per-directory=.gitignore', '-z').split('\0').filter(Boolean)) {
@@ -39,7 +40,7 @@ for (const entry of git('ls-files', '--stage', '-z').split('\0').filter(Boolean)
   const tab = entry.indexOf('\t');
   const [mode, , stage] = entry.slice(0, tab).split(' ');
   const path = entry.slice(tab + 1);
-  if (!repositoryFiles.has(path) && !uiSource.test(path)) {
+  if (!repositoryFiles.has(path) && !uiSource.test(path) && !readmeMedia.test(path)) {
     errors.push(`File outside the public UI source: ${JSON.stringify(path)}`);
   }
   if (mode !== '100644' || stage !== '0') {
