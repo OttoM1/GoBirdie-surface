@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "GoBirdie UI Surface",
+    "slug": "gobirdie-ui-surface",
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
