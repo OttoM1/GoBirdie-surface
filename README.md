@@ -263,7 +263,19 @@ Backgrounds live in [`gobirdie/components/backgrounds/`](gobirdie/components/bac
 
 ## Use a piece of it
 
-Copy the component and the files it imports. Keep the paths if your app already uses `@/*`. Otherwise retarget the imports. For Sora, install `expo-font` and `@expo-google-fonts/sora` and mount the [font provider](gobirdie/components/ui/Font.tsx). Install whatever else that file imports (`expo-haptics`, `expo-blur`, `expo-linear-gradient`, Reanimated).
+Copy the component and the files it imports into your Expo project. Keep the component's folder structure if you want to use its original imports. In your project's `tsconfig.json`, merge this alias if `app/` and `components/` sit at the project root. Use `./src/*` if both live under `src/`.
+
+```json
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./*"]
+    }
+  }
+}
+```
+
+Restart Expo after changing the alias. Use your own `package.json`, lockfile and Expo app config. Install the dependencies imported by the files you copy. For Sora, install `expo-font` and `@expo-google-fonts/sora` and mount the [font provider](gobirdie/components/ui/Font.tsx).
 
 Screens are compositions. Where a screen imports a context, a feature hook, or a dev-only control, supply your own or delete that branch. Replace `app/ui_assets/` and the bundled WebView shader with assets you have rights to.
 
