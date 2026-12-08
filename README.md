@@ -4,27 +4,23 @@
   <img src="readme/gb-logo.png" alt="GoBirdie" width="280" />
 </p>
 
-The on-course caddie interface. A dark, phone-native surface that takes the bag you actually hit, the air you are standing in, and the number to the pin, then shows the club the situation wants.
+GoBirdie is a Calibrated Flight & Decision Engine running as a mobile application; built for golfers who want to make seamless and trustworthy decisions, not guess harder. GoBirdie will turn your real launch data into confident on-course executions, replacing generic yardage charts and gut feel with personalized physics.
 
-<p align="center">
-  <a href="readme/intro.mp4">Play the intro</a>
-</p>
+### Features
 
-GoBirdie is built for the shot in front of you. Wind, temperature, humidity, lie, and elevation each move a club differently, and the interface is tuned to your distances, your handedness, and the ball you play. Yards or meters. Carry you typed in, or launch-monitor numbers when you have them.
+Your True Anchor Profile: your actual club data - carry, spin, and launch metrics, to build a custom model of how the golf ball behaves with each club in your bag.
 
-This repository is that interface: the React Native screens, motion, and design tokens, laid out so a piece can be read on its own or copied into an Expo app. The hosted backend, flight engine, course maps, deployment, and original media live outside this release. Screens that ask those systems for data are layout references. You bring the data.
+Calibrated Flight Engine: Powered by a custom 9-state ODE RK4 trajectory simulation and USGA/TrackMan-level aerodynamic research, GoBirdie's physics engine models real-time wind, temperature, rainfall, humidity, lie, and elevation.
+
+Precision Caddie Recommendations: Instead of arbitrary rules of thumb, GoBirdie calculates your fractional physics deltas. Your 7-iron stays your 7-iron, tailored precisely to live conditions.
+
+This repository is the user interface: the phone-native screens, motion, and design tokens, laid out so a piece can be read on its own or copied into an Expo app. The hosted backend, flight engine, course maps, deployment, and original media live outside this release. Screens that ask those systems for data are layout references. You bring the data.
+
++ Status: Active development. Things are still rough around the edges. The iOS bundle is currently closer to a production path than the native Android render. We will share updates once the Release 01 code drops.
 
 ## Screens
 
 Simulator stills from [`readme/`](readme/).
-
-### Onboarding
-
-The first run. A name, a short intro on the shader background, then handicap, units, ball, and handedness. The last step sends you to build the bag from carry distances or from launch-monitor numbers.
-
-<p align="center">
-  <img src="readme/onboarding.png" alt="Onboarding, yards or meters" width="280" />
-</p>
 
 ### Login
 
@@ -32,6 +28,14 @@ Email and a magic link. The form settles down the screen one block at a time, an
 
 <p align="center">
   <img src="readme/auth.png" alt="Login, send sign-up link" width="280" />
+</p>
+
+### Onboarding
+
+The first run. A name, a short intro on the shader background, then handicap, units, ball, and handedness. The last step sends you to build the bag from carry distances or from launch-monitor numbers.
+
+<p align="center">
+  <img src="readme/onboarding.png" alt="Onboarding, yards or meters" width="280" />
 </p>
 
 ### Dashboard
@@ -44,25 +48,21 @@ Home after sign-in. A greeting, the local weather, and a carousel for engine cal
 
 ### Club profile
 
-The bag, club by club. Switch between carry-only and Trackman range, then edit, save, or pull a club from the bag. Woods through wedges.
+The bag, club by club. Switch between carry-only and launch-monitor bags, then edit, save, or pull a club from the bag. Woods through wedges.
 
 <p align="center">
   <img src="readme/bag.png" alt="Club profile, woods with carry distances" width="280" />
 </p>
 
-### Manual caddie
+### Manual caddie - R01
 
 The shot, entered by hand. Distance to the pin, then lie, elevation, and preferred miss, then weather and aim. The result is the plays-like number, the club, and the raw distance.
-
-## A round, as the interface sees it
-
-Three tabs sit on every main screen. **Home** and **Menu** use a mint accent. **Play Golf** is the raised center control. Open Club Data and the same bar shifts to Trackman orange, including the inset glow on the center button.
 
 ### Sign in
 
 Sign-in is an email and a magic link. The form arrives as a staircase: title, inputs, continue, divider, social row, mode switch, and the developer entry, each 260 ms after the one above it. Each block fades for four seconds. The scale settles in the first 12% of that fade, so the block is already at full size while it is still faint. Leaving for Home is a slower fade, about half a second.
 
-Google, Apple, and Facebook are drawn and disabled. They are reserved for social sign-in. A developer control on the same screen can open the interface without a session.
+Google, Apple, and Facebook are drawn and currently disabled. They are reserved for social sign-in. A developer control on the same screen can open the interface without a session.
 
 After the link is requested, Verify Email waits with a 60-second resend cooldown and a control to open the mail app.
 
@@ -73,7 +73,6 @@ Onboarding is three beats on a shader background.
 1. **Name.** Continue stays quiet until the name is valid.
 2. **Intro.** A short line, a pulse, and a dismiss that waits until the line is allowed to leave.
 3. **Preferences,** one screen at a time, with a progress bar and a back control that is inert on the first step:
-   - Where you heard about GoBirdie
    - Handicap, from 0 to 54, one decimal. A plus handicap is entered as 0
    - Yards or meters. That choice also sets Fahrenheit or Celsius on Home
    - Ball: hard, medium, or soft. Compression changes how the ball reacts
@@ -93,21 +92,19 @@ Weather refreshes every time Home gains focus. The strip shows the local reading
 
 Below the weather, a carousel of three cards:
 
-| Card | What it shows |
-| --- | --- |
-| Engine calibration | How much of the bag the engine can stand on, from your launch profile and carry numbers |
-| Bag analysis | Clubs logged against the bag, driver carry, ball speed, launch angle, and a gap note. Title reads “Trackman Profile” or “Launch Profile” depending on the active bag |
-| Playing conditions | At most two field notes from the live weather |
+Card & What it shows
++ Engine calibration: How much of the bag the engine can stand on, from your launch profile and carry numbers.
++ Bag analysis: Clubs logged against the bag, driver carry, ball speed, launch angle, and a gap note.
++ Playing conditions: At most two field notes from the live weather.
 
 Those condition notes are a glance, separate from the per-shot model:
 
-| Air | Note |
-| --- | --- |
-| Under 10 °C | Dense cold air, carry down a little |
-| Over 24 °C | Thin warm air, carry up a little |
-| Humidity over 78% | Soft ground, less rollout |
-| Humidity under 42% | Firm and fast, more rollout |
-| Wind at 7 m/s or more | Aim and club both move |
+Air Note examples:
++ Under 10 °C = Dense cold air, carry down a little
++ Over 24 °C = Thin warm air, carry up a little
++ Humidity over 78% = Soft ground, less rollout
++ Humidity under 42% = Firm and fast, more rollout
++ Wind at 7 m/s or more = Aim and club both move
 
 Home enters with a 700 ms fade and a spring from 24 px down. The lower cards follow, 120 ms apart. A fog layer sits in the background. Profile data is held behind a load boundary, so the cards paint only after the bag has loaded.
 
@@ -141,20 +138,12 @@ Two ways to build a bag. Settings chooses which one Play and Home treat as activ
 
 **Carry only.** You type how far the club carries. Ball speed, launch angle, and spin are filled in from that number. This is the path for a bag you already know by distance.
 
-**Trackman range.** You edit ball speed, launch angle, and carry. The remaining launch fields are generated from those. Best when a range session or a monitor has already measured the clubs you trust.
-
 Club Data itself is the launch-monitor editor, on its own background, with the orange tab accent.
 
 The bag is grouped:
-
-| Group | Clubs |
-| --- | --- |
-| Woods | Driver, 3-wood, 5-wood |
-| Hybrid | Hybrid |
-| Long irons | 1, 2, 3 |
-| Mid irons | 4, 5, 6 |
-| Short irons | 7, 8, 9 |
-| Wedges | Pitching, sand, lob |
++ woods
++ long/mid/short irons
++ wedges
 
 An overview carousel sits above the cards: driver metrics, then carry charts for woods and hybrid, irons, and short clubs and wedges, then an inspector of the clubs currently in the bag. Each club card can be expanded, edited, saved, reset, or removed from the bag. Carry leads the field list. Side spin is last, as the field most people skip. Fields, in order: carry, ball speed, launch angle, launch direction, spin, apex, spin axis.
 
@@ -168,34 +157,11 @@ Rows: name, email, handicap, yards or meters, ball, handedness, preferred miss, 
 
 ### Menu, guide, and legal
 
-The menu is a full-screen drawer. Rows slide in from the left, 90 ms apart, over 460 ms. The footer — version, from the Expo config — fades in only after the last row has started, and that fade lasts 800 ms. On phones shorter than 780 pt the rows tighten. A video layer and a field of floating particles sit behind the list.
-
-| Row | Opens |
-| --- | --- |
-| Settings | The draft profile |
-| Club Data | The launch-monitor bag |
-| Guide | Five cards: Home, Play, Settings, Club Data, Privacy & Legal, each with a jump into that screen |
-| Privacy & Legal | The policy surface |
-| Log out | “See you soon.” Signs out |
-
-Guide cards use the same stagger as the menu.
-
-Privacy & Legal covers five points: who operates the app and what is stored (account and profile in Supabase, a device cache for offline edits), that a recommendation is an estimate and the swing is yours, location and weather, your data, and on-course safety. **Export my profile** opens the system share sheet with the synced account and profile as JSON. Pending edits are included after a sync. **Delete account** is permanent and lives on the same screen.
+The menu is a full-screen drawer. Rows slide in from the left, 90 ms apart, over 460 ms. The footer app version, from the Expo config, fades in only after the last row has started, and that fade lasts 800 ms. On phones shorter than 780 pt the rows tighten. A video layer and a field of floating particles sit behind the list.
 
 ### About sheets
 
 Four short sheets, each a blur over the screen, dismissed by tapping the dimmed field or stepping back. If there is nothing to step back to, they return Home.
-
-| Sheet | The point it makes |
-| --- | --- |
-| About GoBirdie | Your own bag. Wind, air, and lie move a driver and a wedge by different amounts. Carry, curve, peak, and roll are each adjusted, and kept inside believable limits |
-| About Manual Caddie | The same idea, scoped to a round you enter by hand |
-| Carry only | Distance in, launch numbers out |
-| Trackman range | The numbers you measured, with the rest of the launch card filled around them |
-
-### Sim Lab
-
-Sim Lab is the bench behind the recommendation. It is in this source as a screen: a club preset, launch inputs, environment, lie, advanced tuning, a flight chart, the last shot, a parameter sweep, and the caddie recommendation for that shot. Running it needs the flight package, which ships outside this release. Treat the screen as the layout of that bench.
 
 ## Details worth keeping
 
@@ -227,16 +193,7 @@ These are the behaviors that make the interface feel considered. They are easy t
 
 Shared from [`gobirdie/app/constants/theme.ts`](gobirdie/app/constants/theme.ts).
 
-| Token | Role |
-| --- | --- |
-| `C` | Mint, graphite, link blue, error red, title white |
-| `TM` | Trackman orange, charcoal, and the bag-editor card tones |
-| `UI` | Type colors, surfaces, radii, the 10 px label style |
-| `SORA` / `f` | Font faces. `appFont()` picks a face from a weight name |
-| `SPACING` | 4 through 48, plus a −4 |
-| `BORDER_RADIUS` | 8 through full pill |
-
-Feature folders keep a local theme next to their components: auth, onboarding, dashboard, caddie, menu, edit profile, club profile, Trackman. Prefer the local theme when you are inside that feature, and the shared tokens when you are not.
+Feature folders keep a local theme next to their components.
 
 ## Source map
 
