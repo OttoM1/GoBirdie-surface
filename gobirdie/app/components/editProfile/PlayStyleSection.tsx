@@ -12,7 +12,7 @@ import { NEON, sectionStyles } from "./editProfileTheme";
 import {
   PREFERRED_MISS_OPTIONS,
   type PreferredMiss,
-} from '@/app/screens/Caddie/caddie_types/caddie';
+} from '@/app/screens/Caddie/caddieTypes/shot';
 
 const PREFERRED_MISS_PREFERENCE_OPTIONS = PREFERRED_MISS_OPTIONS.map((id) => ({
   id,

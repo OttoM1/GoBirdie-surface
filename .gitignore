@@ -10,7 +10,6 @@
 !/gobirdie/app/hooks/
 !/gobirdie/app/AuthScreen.tsx
 !/gobirdie/app/OnboardingScreen.tsx
-!/gobirdie/app/VerifyEmailScreen.tsx
 /gobirdie/app/lib/*
 !/gobirdie/app/lib/compassHeading.ts
 !/gobirdie/app/lib/screenTransitions.ts
@@ -21,15 +20,27 @@
 # Private app wiring, development tools and unreviewed content.
 /gobirdie/app/components/RootNavigationGuard.tsx
 /gobirdie/app/components/auth/DevDashboardButton.tsx
-/gobirdie/app/components/legal/legalContent.ts
 /gobirdie/app/components/simLab/
 /gobirdie/app/screens/Legal.tsx
 /gobirdie/app/screens/SimLabScreen.tsx
 /gobirdie/app/screens/auth_gates/
 /gobirdie/app/screens/tools/
-/gobirdie/app/screens/Caddie/manual_caddie/useManualCaddie.ts
+/gobirdie/app/screens/Caddie/manualCaddie/useManualCaddie.ts
 /gobirdie/components/backgrounds/wayglimHtml.ts
 /.release-audit/
+
+
+# Development stuff
+/gobirdie/components/InsetShadowLg.tsx
+/gobirdie/components/InsetShadowPill.tsx
+/gobirdie/components/InsetShadowPillSmall.tsx
+/gobirdie/components/backgrounds/AuthLaserBackground.tsx
+/gobirdie/components/backgrounds/LaserFieldBackground.tsx
+/gobirdie/components/backgrounds/ClubProfileValidationBg.tsx
+/gobirdie/app/VerifyEmailScreen.tsx
+/gobirdie/app/screens/screenComponents/AboutTrackmanRange.tsx
+/gobirdie/app/components/guide/
+/gobirdie/app/components/legal/
 
 # Local tools and editors
 .claude/

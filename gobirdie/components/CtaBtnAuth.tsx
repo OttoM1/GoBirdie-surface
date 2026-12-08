@@ -14,7 +14,6 @@ import { SafeBlurFill } from '@/components/SafeBlur';
 import { HapticPressable as Pressable } from '@/components/haptic-tab';
 import { useWaterPressAnim } from '@/components/water-press';
 import { BORDER_RADIUS, C, SPACING, f } from '@/app/constants/theme';
-// import { CtaIconName } from '@/app/screens/screens_components/CtaBtn';
 
 export type CtaIconName =
   | ''

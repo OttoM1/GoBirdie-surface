@@ -1,7 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import CaddieInput from '@/components/CaddieInput';
-//import LaserBorder from '@/app/screens/screens_components/LaserBorder';
 import { BORDER_RADIUS, SPACING, f } from '@/app/constants/theme';
 import { StepHeading, stepStyles } from './StepHeading';
 

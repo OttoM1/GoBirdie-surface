@@ -6,7 +6,7 @@ import { SPACING } from "../constants/theme";
 import { useGoBirdieClubProfile } from "../hooks/useGoBirdieClubProfile";
 import { CLUB_GROUPS, type ClubGroup } from "../lib/clubProfileFieldUtils";
 import { isClubInBag, type TrackmanClubId } from "../lib/trackmanProfile";
-import CtaBtn from "./screens_components/CtaBtn";
+import CtaBtn from "./screenComponents/CtaBtn";
 import ClubCard from "../components/clubProfile/ClubCard";
 import ClubGroupBlock from "../components/clubProfile/ClubGroupBlock";
 import ModeSelector from "../components/clubProfile/ModeSelector";
@@ -85,10 +85,10 @@ function Content() {
           <ModeSelector
             fadeAnim={fadeAnim}
             slideAnim={slideAnim}
-            onOpenAboutCarryOnly={() => router.push("../screens/screens_components/AboutCarryOnly")}
+            onOpenAboutCarryOnly={() => router.push("../screens/screenComponents/AboutCarryOnly")}
             onOpenClubProfileControls={() =>
               router.push({
-                pathname: "../screens/screens_components/ClubProfileControls",
+                pathname: "../screens/screenComponents/ClubProfileControls",
                 params: { editor: "anchor" },
               })
             }

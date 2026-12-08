@@ -1,8 +1,8 @@
 import React from "react";
 import { StyleSheet } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
-import ClubProfileControls from "../../screens/screens_components/ClubProfileControls";
-import { CtaBtn } from "../../screens/screens_components/CtaBtn";
+import ClubProfileControls from "../../screens/screenComponents/ClubProfileControls";
+import { CtaBtn } from "../../screens/screenComponents/CtaBtn";
 import { SPACING } from "../../constants/theme";
 import { sectionStyles } from "./editProfileTheme";
 import { SafeBlurFill } from "@/components/SafeBlur";

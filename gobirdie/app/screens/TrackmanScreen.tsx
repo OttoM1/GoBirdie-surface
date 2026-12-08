@@ -11,7 +11,7 @@ import TrackmanBg from "@/components/backgrounds/TrackmanBg";
 import { SPACING } from "../constants/theme";
 import { isClubInBag, type TrackmanClubId } from "../lib/trackmanProfile";
 import { useTrackmanProfile } from "../hooks/useTrackmanProfile";
-import TmBtn from "./screens_components/TmBtn";
+import TrackmanButton from "./screenComponents/TrackmanButton";
 import TrackmanHeader from "../components/trackman/TrackmanHeader";
 import GroupSection from "../components/trackman/GroupSection";
 import OverviewCarousel from "../components/trackman/OverviewCarousel";
@@ -107,7 +107,7 @@ function Content() {
               />
             </OverviewCarousel>
 
-            <TmBtn
+            <TrackmanButton
               onPress={tm.openClubProfileControls}
               style={styles.controlsOpenBtn}
               accessibilityLabel="Open club profile controls"
@@ -117,7 +117,7 @@ function Content() {
 
           {CLUB_GROUPS.map(renderBagClubGroup)}
 
-          <TmBtn label="Save changes" onPress={tm.save} style={styles.saveBtn} />
+          <TrackmanButton label="Save changes" onPress={tm.save} style={styles.saveBtn} />
 
           <TrackmanFootnote />
           <View style={styles.bottomPad} />

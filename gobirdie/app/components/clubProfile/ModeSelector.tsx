@@ -1,7 +1,7 @@
 import React from "react";
 import { Animated, StyleSheet, Text } from "react-native";
 import { HapticPressable as Pressable } from "@/components/haptic-tab";
-import { CtaBtn } from "../../screens/screens_components/CtaBtn";
+import { CtaBtn } from "../../screens/screenComponents/CtaBtn";
 import { SPACING, f } from "../../constants/theme";
 import { MINT, MINT_BORDER_SOFT } from "./clubProfileTheme";
 

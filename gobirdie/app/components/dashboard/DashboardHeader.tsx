@@ -58,7 +58,7 @@ export default function DashboardHeader({
     >
       {/**
        <Pressable style={styles.aboutGobirdie} waterPress={true}
-          onPress={() => router.push('/screens/screens_components/AboutGobirdie')}
+          onPress={() => router.push('/screens/screenComponents/AboutGobirdie')}
           hitSlop={10}
           accessibilityRole="button"
           haptic={false}

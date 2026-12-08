@@ -2,11 +2,11 @@ import React, { type ReactNode } from 'react';
 import {
   StyleSheet,
   View,
-Image} from 'react-native';
+  Image,
+} from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { SafeBlurFill } from '../SafeBlur';
-import { SPACING } from '@/app/constants/theme';
 
 type GlobalBgProps = {
   children: ReactNode;
@@ -30,7 +30,6 @@ export default function GlobalBg({ children, edges, embedded }: GlobalBgProps) {
       end={{ x: 0, y: 0 }}
       style={styles.motherContainer}
     >
-      {/* 2. Use a standard container View instead of ImageBackground */}
       <View style={styles.container}>
         
  <Image
