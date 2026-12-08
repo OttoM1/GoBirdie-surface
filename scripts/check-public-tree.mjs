@@ -19,7 +19,6 @@ const repositoryFiles = new Set([
   'scripts/check-public-tree.mjs',
   'gobirdie/app/AuthScreen.tsx',
   'gobirdie/app/OnboardingScreen.tsx',
-  'gobirdie/app/VerifyEmailScreen.tsx',
   'gobirdie/app/hooks/useActiveScreenEffect.ts',
   'gobirdie/app/hooks/useScreenExitTransition.ts',
   'gobirdie/app/lib/compassHeading.ts',

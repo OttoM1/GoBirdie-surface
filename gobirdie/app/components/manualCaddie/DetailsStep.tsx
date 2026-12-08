@@ -11,7 +11,7 @@ import {
   type Elevation,
   type PreferredMiss,
   type ShotDetails,
-} from '@/app/screens/Caddie/caddie_types/caddie';
+} from '@/app/screens/Caddie/caddieTypes/shot';
 import { StepHeading, stepStyles } from './StepHeading';
 
 const BALL_LIE_PREFERENCE_OPTIONS = BALL_LIE_OPTIONS.map((id) => ({ id, label: id }));

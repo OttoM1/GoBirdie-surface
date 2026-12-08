@@ -20,7 +20,6 @@ import Video from "@/components/backgrounds/Video";
 import AccountSection from "../components/editProfile/AccountSection";
 import PlayStyleSection from "../components/editProfile/PlayStyleSection";
 import ClubProfileSection from "../components/editProfile/ClubProfileSection";
-import GlobalBg2 from "@/components/backgrounds/GlobalBg2";
 
 /** Keep HCP to digits + a single one-decimal fraction (mirrors onboarding). */
 function normalizeHcpInput(raw: string): string {

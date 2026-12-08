@@ -25,12 +25,12 @@ function shouldShowAppChrome(
   if (!isAuthenticated && !devUiAccess) return false;
   if (CHROME_HIDDEN_PATHS.has(pathname)) return false;
   if (pathname.startsWith('/VerifyEmail')) return false;
-  if (pathname.startsWith('/screens_components/AboutGobirdie')) return false;
-  if (pathname.startsWith('/screens_components/EngineInfo')) return false;
-  if (pathname.startsWith('/screens_components/ActiveClubs')) return false;
-  if (pathname.startsWith('/screens_components/ClubProfileControls')) return false;
-  if (pathname.startsWith('/screens_components/AboutCarryOnly')) return false;
-  if (pathname.startsWith('/screens_components/AboutTrackmanRange')) return false;
+  if (pathname.startsWith('/screenComponents/AboutGobirdie')) return false;
+  if (pathname.startsWith('/screenComponents/EngineInfo')) return false;
+  if (pathname.startsWith('/screenComponents/ActiveClubs')) return false;
+  if (pathname.startsWith('/screenComponents/ClubProfileControls')) return false;
+  if (pathname.startsWith('/screenComponents/AboutCarryOnly')) return false;
+  if (pathname.startsWith('/screenComponents/AboutTrackmanRange')) return false;
 
   if (pathname.startsWith('/screens/Caddie/About')) return false;
   return true;

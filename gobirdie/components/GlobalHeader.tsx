@@ -10,7 +10,7 @@ import { usePathname } from 'expo-router';
 import { SPACING, C, f, TM } from '@/app/constants/theme';
 import CloseBtn, {
   type CloseIconName,
-} from '@/app/screens/screens_components/CloseBtn';
+} from '@/app/screens/screenComponents/CloseBtn';
 
 function isTrackmanRoute(pathname: string): boolean {
   return pathname.includes('TrackmanScreen');

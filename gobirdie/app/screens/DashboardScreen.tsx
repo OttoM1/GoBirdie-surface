@@ -114,7 +114,7 @@ function Content() {
   const openEditProfile = () =>
     openFromRoot(navigationRef.getRootState(), "/screens/EditProfileScreen", router);
   const openClubData = () => openFromRoot(navigationRef.getRootState(), clubDataRoute, router);
-  const openHandbook = () => router.push("/screens/screens_components/AboutGobirdie");
+  const openHandbook = () => router.push("/screens/screenComponents/AboutGobirdie");
 
   return (
     <HomeBg edges={["top", "left", "right"]}>

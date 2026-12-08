@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeBlurFill } from '@/components/SafeBlur';
 import { BORDER_RADIUS, C, SPACING, f } from '@/app/constants/theme';
-import type { ShotResult } from '@/app/screens/Caddie/caddie_types/caddie';
+import type { ShotResult } from '@/app/screens/Caddie/caddieTypes/shot';
 import { StepHeading, stepStyles } from './StepHeading';
 
 export function ResultStep({ result, displayDistance, distanceSuffix }: {

@@ -14,17 +14,17 @@ import { SafeBlurFill } from '@/components/SafeBlur';
 import { HapticPressable as Pressable } from '@/components/haptic-tab';
 import { BORDER_RADIUS, C, TM, SPACING, f } from '@/app/constants/theme';
 
-export type TmIconName =
+export type TrackmanIconName =
   | 'arrow-right'
   | 'crosshairs-gps'
   | 'calculator-variant'
   | 'plus';
 
-export type TmBtnProps = {
+export type TrackmanButtonProps = {
   label: string;
   onPress: () => void;
   disabled?: boolean;
-  icon?: TmIconName;
+  icon?: TrackmanIconName;
   /** Subtle breathing pulse on the button frame. */
   pulse?: boolean;
   waterPress?: boolean;
@@ -32,7 +32,7 @@ export type TmBtnProps = {
   accessibilityLabel?: string;
 };
 
-export function TmBtn({
+export function TrackmanButton({
   label,
   onPress,
   disabled = false,
@@ -41,7 +41,7 @@ export function TmBtn({
   waterPress = false,
   style,
   accessibilityLabel,
-}: TmBtnProps) {
+}: TrackmanButtonProps) {
   const breath = useAnimatedValue(0);
 
   useEffect(() => {
@@ -138,7 +138,7 @@ export function TmBtn({
   );
 }
 
-export default TmBtn;
+export default TrackmanButton;
 
 const styles = StyleSheet.create({
   frame: {
