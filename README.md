@@ -18,7 +18,7 @@ This repository is the user interface: the phone-native screens, motion, and des
 
 - Status: Active development. Things are still rough around the edges. The iOS bundle is currently closer to a production path than the native Android render. We will share updates once the Release 01 code drops.
 
-<p align="right">
+<p align="left">
   <img alt="iOS, closer path" src="https://img.shields.io/badge/iOS-closer_path-000020?labelColor=2B2D42&logo=apple&logoColor=white" />
 </p>
 
@@ -66,7 +66,7 @@ The shot, entered by hand. Distance to the pin, then lie, elevation, and preferr
   <img src="readme/caddie.png" alt="Caddie, distance input" width="280" />
 </p>
 
-<p align="right">
+<p align="left">
   <img alt="Reanimated" src="https://img.shields.io/badge/motion-Reanimated-000020?labelColor=2B2D42" />
 </p>
 
@@ -84,7 +84,7 @@ The shot, entered by hand. Distance to the pin, then lie, elevation, and preferr
 
 **Safety copy, in the product.** Recommendations stay estimates. The screen that says to follow the course, the event, and that event's phone rule is not in this release.
 
-<p align="right">
+<p align="left">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-source-000020?labelColor=2B2D42&logo=typescript&logoColor=white" />
 </p>
 
@@ -110,11 +110,11 @@ Copy the component and the files it imports into your Expo project. Keep the com
 
 Restart Expo after changing the alias. Use your own `package.json`, lockfile and Expo app config. Install the dependencies imported by the files you copy. For Sora, install `expo-font` and `@expo-google-fonts/sora` and mount the [font provider](gobirdie/components/ui/Font.tsx).
 
-<p align="right">
+<p align="left">
   <a href="https://expo.dev"><img alt="Expo 58" src="https://img.shields.io/badge/Expo-58-000020?labelColor=2B2D42&logo=expo&logoColor=white" /></a>
 </p>
 
-<p align="right">
+<p align="left">
   <img alt="React Native 0.88" src="https://img.shields.io/badge/React_Native-0.88-000020?labelColor=2B2D42&logo=react&logoColor=white" />
 </p>
 
